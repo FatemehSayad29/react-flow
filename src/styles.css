@@ -1,1 +1,122 @@
-/* Placeholder — replaced with the full stylesheet in Task 6. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.topology-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  height: 100%;
+}
+
+.topology-layout__canvas {
+  position: relative;
+}
+
+.topology-layout__pending {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  background: #1e293b;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.topology-layout__panel {
+  border-left: 1px solid #1e293b;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.panel-empty {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.panel-detail h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.panel-error h2 {
+  color: #f87171;
+}
+
+.topology-node {
+  min-width: 180px;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  background: #1e293b;
+  padding: 8px 12px;
+}
+
+.topology-node__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topology-node__icon {
+  font-size: 18px;
+}
+
+.topology-node__status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.topology-node__status--online {
+  background: #22c55e;
+}
+
+.topology-node__status--offline {
+  background: #ef4444;
+}
+
+.topology-node__label {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.topology-node__sublabel {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #94a3b8;
+}
