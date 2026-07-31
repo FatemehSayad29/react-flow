@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Validate that `@xyflow/react` (React Flow) and `react-router-dom@7` (Data Router mode)
+Validate that `@xyflow/react` (React Flow) and `react-router` v7 (Data Router mode)
 work together cleanly, as a precursor to the user's real project: a server/network
 topology visualization tool. The demo must call a real free fake API, render the
 result as an interactive graph, and support drag-and-drop style interactions.
@@ -14,7 +14,12 @@ result as an interactive graph, and support drag-and-drop style interactions.
 
 - Vite + React 18 + TypeScript
 - `@xyflow/react` (current maintained React Flow package; `reactflow` is deprecated)
-- `react-router-dom@7`, Data Router (`createBrowserRouter` + `RouterProvider`)
+- `react-router` pinned to major version 7 (exact requirement), Data Router
+  (`createBrowserRouter` + `RouterProvider`). Per current react-router v7 docs,
+  `RouterProvider` is imported from `react-router/dom` and everything else from
+  `react-router` — the `react-router-dom` package is a legacy compat shim that's
+  removed entirely in v8, so we build directly against the forward-compatible
+  entry points instead.
 - `@dagrejs/dagre` for auto-layout (React Flow does not lay out nodes itself)
 - No CSS framework; minimal hand-written styling for a "network monitoring" look
 
@@ -40,7 +45,7 @@ hierarchy onto a topology shape:
 | Endpoint | Demo role | Node type |
 |---|---|---|
 | `GET /users` (first 4) | Servers | `ServerNode` |
-| `GET /posts?userId=X` (first 2-3 per user) | Services on that server | `ServiceNode` |
+| `GET /posts?userId=X` (first 2 per user) | Services on that server | `ServiceNode` |
 | `GET /comments?postId=Y` (first 2 per post) | Clients connected to that service | `ClientNode` |
 
 Result: ~30-40 nodes across 3 levels (Server → Service → Client), edges connecting
