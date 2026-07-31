@@ -12,7 +12,8 @@ result as an interactive graph, and support drag-and-drop style interactions.
 
 ## Stack
 
-- Vite + React 18 + TypeScript
+- Vite + React 19 + TypeScript (whatever `npm create vite@latest` scaffolds at build
+  time; both React Flow and React Router v7 support React 18 and 19)
 - `@xyflow/react` (current maintained React Flow package; `reactflow` is deprecated)
 - `react-router` pinned to major version 7 (exact requirement), Data Router
   (`createBrowserRouter` + `RouterProvider`). Per current react-router v7 docs,
